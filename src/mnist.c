@@ -154,8 +154,6 @@ static uint64_t now_ns(void) {
 }
 
 int main(void) {
-  puts("MNIST");
-
   size_t xs_dim_count, xs_dims[MAX_DIMS];
   uint8_t *xs_buf = read_idx("data/train-images-idx3-ubyte", &xs_dim_count, xs_dims);
   size_t ys_dim_count, ys_dims[MAX_DIMS];
@@ -215,9 +213,12 @@ int main(void) {
 #endif
 
   // DEFINE NETWORK ARCHITECTURE
-#define HIDDEN_SIZE 64
+#define HIDDEN_SIZE 144
 #define BATCH_LEN 50
 #define BIAS 1
+#define EPOCHS 32000
+#define PRINTS 20
+  float alpha = 0.025f;
 
   size_t lay[3] = {xs.cols, HIDDEN_SIZE, ys.cols};
 
@@ -249,10 +250,6 @@ int main(void) {
   mat_set(a1, 1.0f);
 
   // Training loop (forward + backward)
-#define EPOCHS 5000
-#define PRINTS 50
-
-  float alpha = 0.03;
   uint64_t start_ns = now_ns();
   for (size_t epoch = 0; epoch < EPOCHS; ++epoch) {
 

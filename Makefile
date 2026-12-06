@@ -32,6 +32,9 @@ $(OBJ)/%.o: $(SRC)/%.c
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) $< -c -MMD -o $@
 
+compile_flags.txt: Makefile
+	@printf "%s\n" $(CFLAGS) > $@
+
 run: $(EXE) $(DATA)
 	@$(EXE)
 
