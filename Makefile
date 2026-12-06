@@ -1,7 +1,8 @@
-NAME = main
+NAME = mnist
 SRC = src
 OBJ = obj
 BIN = bin
+DATA = data
 
 CFLAGS = -Wall -Wextra -I$(SRC) -g -O2
 LDFLAGS =
@@ -18,7 +19,10 @@ BIN_OBJS = $(patsubst $(SRC)/%.c,$(OBJ)/%.o,$(BIN_SRCS))
 BINS = $(patsubst $(SRC)/%.c,$(BIN)/%,$(BIN_SRCS))
 DEPS = $(patsubst $(SRC)/%.c,$(OBJ)/%.d,$(ALL_SRCS))
 
-all: $(BINS)
+all: $(BINS) $(DATA)
+
+$(DATA): download-mnist.sh
+	@./download-mnist.sh $(DATA)
 
 $(BIN)/%: $(OBJ)/%.o $(LIB_OBJS)
 	@mkdir -p $(@D)
@@ -28,7 +32,7 @@ $(OBJ)/%.o: $(SRC)/%.c
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) $< -c -MMD -o $@
 
-run: $(EXE)
+run: $(EXE) $(DATA)
 	@$(EXE)
 
 hot:
@@ -37,7 +41,10 @@ hot:
 clean:
 	@rm -rf $(BIN) $(OBJ)
 
+clean-data:
+	@rm -rf $(DATA)
+
 -include $(DEPS)
 
-.PHONY: all run hot clean
+.PHONY: all run hot clean clean-data
 .SECONDARY: $(LIB_OBJS) $(BIN_OBJS)
