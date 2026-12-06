@@ -1,4 +1,4 @@
-NAME = mnist
+MAIN = mnist
 SRC = src
 OBJ = obj
 BIN = bin
@@ -8,7 +8,7 @@ CFLAGS = -std=c99 -Wall -Wextra -pedantic -I$(SRC) -O2
 LDFLAGS =
 LDLIBS =
 
-EXE = $(BIN)/$(NAME)
+EXE = $(BIN)/$(MAIN)
 
 BIN_SRCS = $(wildcard $(SRC)/*.c)
 LIB_SRCS = $(wildcard $(SRC)/*/*.c)
@@ -31,9 +31,6 @@ $(BIN)/%: $(OBJ)/%.o $(LIB_OBJS)
 $(OBJ)/%.o: $(SRC)/%.c
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) $< -c -MMD -o $@
-
-compile_flags.txt: Makefile
-	@printf '%s\n' $(CFLAGS) > $@
 
 run: $(EXE) $(DATA)
 	@$(EXE)

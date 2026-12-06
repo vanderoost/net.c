@@ -5,6 +5,7 @@ Hand crafted neural network implementation in C.
 ## Requirements
 
 For downloading the MNIST dataset:
+- `bash`
 - `curl`
 - `gunzip`
 
