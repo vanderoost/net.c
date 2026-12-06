@@ -2,10 +2,10 @@
 #include "plt/plt.h"
 #include "rng/rng.h"
 #include "utils.h"
-#include <_time.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 
 #define BYTE 8
 #define MAX_DIMS 4
@@ -21,7 +21,7 @@ uint8_t *read_idx(char *filename, size_t *dim_count, size_t *dims) {
 
   // Header: Magic number -> 1 integer -> 32 bits -> 4 bytes
   uint8_t magic[4];
-  size_t bytes_read = fread(magic, sizeof *magic, 4, fp);
+  fread(magic, sizeof *magic, 4, fp);
   if (magic[0] != 0 || magic[1] != 0) {
     fprintf(stderr, "First two bytes are not zero!\n");
     exit(1);
