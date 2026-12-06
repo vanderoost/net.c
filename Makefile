@@ -5,6 +5,7 @@ BIN = bin
 DATA = data
 
 CFLAGS = -std=c99 -Wall -Wextra -pedantic -I$(SRC) -O2
+CFLAGS += -D_POSIX_C_SOURCE=199309L # Make clock_gettime work
 LDFLAGS =
 LDLIBS =
 

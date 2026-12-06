@@ -163,7 +163,7 @@ int main(void) {
 #if DEBUG
   size_t img_ix = 4;
   size_t img_size = xs_dims[1] * xs_dims[2];
-  FILE *img_fp = fopen("digit.pgm", "w");
+  FILE *img_fp = fopen("digit.pgm", "wb");
   fprintf(img_fp, "P5\n");
   fprintf(img_fp, "%zu %zu\n", xs_dims[1], xs_dims[2]);
   fprintf(img_fp, "%u\n", (uint32_t)(1 << BYTE) - 1);
