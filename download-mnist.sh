@@ -18,7 +18,7 @@ pushd "$DATA_DIR"
 # Download
 for url in $URLS
 do 
-  curl -O "$url"
+  curl --parallel -O "$url"
 done
 
 popd

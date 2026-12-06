@@ -147,6 +147,12 @@ Mat mat_alloc(size_t rows, size_t cols) {
   return m;
 }
 
+static uint64_t now_ns(void) {
+  struct timespec ts;
+  clock_gettime(CLOCK_MONOTONIC, &ts);
+  return (uint64_t)ts.tv_sec * 1000u * 1000u * 1000u + (uint64_t)ts.tv_nsec;
+}
+
 int main(void) {
   puts("MNIST");
 
@@ -247,7 +253,7 @@ int main(void) {
 #define PRINTS 50
 
   float alpha = 0.03;
-  uint64_t start_ns = clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW);
+  uint64_t start_ns = now_ns();
   for (size_t epoch = 0; epoch < EPOCHS; ++epoch) {
 
     // PICK A RANDOM BATCH
@@ -296,7 +302,7 @@ int main(void) {
       w1.data[i] -= alpha * dw1.data[i];
     }
   }
-  uint64_t dur_ns = clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW) - start_ns;
+  uint64_t dur_ns = now_ns() - start_ns;
   double dur_s = dur_ns * 1e-9;
 
   // DEBUG
