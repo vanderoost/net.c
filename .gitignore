@@ -1,7 +1,8 @@
 .DS_Store
 
-/obj/ 
 /bin/
 /data/
+/obj/ 
 
 *.pgm
+compile_flags.txt

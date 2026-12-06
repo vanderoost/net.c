@@ -4,7 +4,7 @@ OBJ = obj
 BIN = bin
 DATA = data
 
-CFLAGS = -Wall -Wextra -I$(SRC) -g -O2
+CFLAGS = -std=c99 -Wall -Wextra -pedantic -I$(SRC) -O2
 LDFLAGS =
 LDLIBS =
 
@@ -31,6 +31,9 @@ $(BIN)/%: $(OBJ)/%.o $(LIB_OBJS)
 $(OBJ)/%.o: $(SRC)/%.c
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) $< -c -MMD -o $@
+
+compile_flags.txt: Makefile
+	@printf '%s\n' $(CFLAGS) > $@
 
 run: $(EXE) $(DATA)
 	@$(EXE)
