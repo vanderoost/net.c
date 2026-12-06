@@ -2,6 +2,12 @@
 
 Hand crafted neural network implementation in C.
 
+## Requirements
+
+For downloading the MNIST dataset:
+- `curl`
+- `gunzip`
+
 ## Blog article
 
 Read more about how and why I created this library:
